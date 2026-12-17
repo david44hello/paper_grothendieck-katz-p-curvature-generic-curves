@@ -1,7 +1,8 @@
 # Grothendieck–Katz Conjecture Proved in Every Rank for Generic Curves of Large Genus
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
+**Release:** `v1` (December 17, 2026)  
+**Zenodo Concept DOI:** [10.5281/zenodo.25320581](https://doi.org/10.5281/zenodo.25320581)
 
 This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Grothendieck–Katz Conjecture Proved in Every Rank for Generic Curves of Large Genus*.
 
