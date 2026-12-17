@@ -1,0 +1,529 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Grothendieck-Katz Conjecture Proved in Every Rank for Generic Curves of Large Genus},
+  pdfauthor={Dave Goel}
+}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newcommand{\stmtname}{}
+\newtheorem*{stmtplain}{\stmtname}
+\theoremstyle{remark}
+\newtheorem*{stmtremark}{\stmtname}
+\newenvironment{stmt}[1]{\renewcommand{\stmtname}{#1}\begin{stmtplain}}{\end{stmtplain}}
+\newenvironment{stmtrem}[1]{\renewcommand{\stmtname}{#1}\begin{stmtremark}}{\end{stmtremark}}
+
+\newcommand{\bibgroupname}{}
+\makeatletter
+\renewcommand{\@bibtitlestyle}{\par\medskip\noindent{\footnotesize\itshape\bibgroupname}\par\nobreak\smallskip}
+\makeatother
+
+\title[The Grothendieck--Katz conjecture for generic curves]{Grothendieck--Katz Conjecture Proved in Every Rank for Generic Curves of Large Genus}
+\author{Dave Goel}
+\subjclass[2020]{Primary 14H10, 14D05; Secondary 12H25, 57K20}
+\keywords{Grothendieck--Katz conjecture, $p$-curvature, algebraic connections, monodromy, generic curves, surface group representations, character varieties, spin structures, vanishing cycles}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We prove the Grothendieck--Katz \(p\)-curvature conjecture in every rank \(r\) on the generic curve of genus \(g\) at least \(8r^2\), with arbitrarily many generic punctures. Every algebraic connection of rank \(r\) with vanishing \(p\)-curvature at almost all primes becomes trivial on a finite \'etale cover. We impose no hypothesis of semisimplicity, rigidity or geometric origin. This settles the large-genus problem posed by Litt and complements the rank-two theorem of Patel, Shankar and Whang.
+
+The same conclusion holds in this range for generic smooth complete intersection curves of every multidegree and generic members of nonhyperelliptic ample linear systems on smooth projective toric surfaces. These families need not dominate the moduli space of curves.
+
+We prove that a semisimple complex representation of a surface group in this range has finite image if its traces on nonseparating simple loops form a finite set. Even the loops of winding number zero for any fixed finite spin structure suffice. The key is to recover the entire character from these traces by replacing crossings with disjoint arcs in auxiliary handles. This connects Shankar's theorem on vanishing cycles with the finite-orbit theorem of Landesman and Litt. Key algebraic and analytic steps of the proofs are verified in Lean.\footnotemark
+\end{abstract}
+\footnotetext{Lean's library does not yet contain algebraic connections and their $p$-curvature, moduli of curves, or simple closed curves, mapping class groups and spin structures on surfaces, so Theorems A and B themselves are not formalized. Steps of their proofs in Sections 1--7 and 9 are verified in Lean 4: the short-word bound of Lemma 2.1 and the linear identities in Lemmas 2.2 and 3.1, the genus counts and winding identities of Sections 4 and 5, a finite list of trace tests valid for every pair of representations, the conjugacy of semisimple representations with equal characters, the finite orbit and the finiteness of torsion traces in Section 6, the constancy of traces, the solvable image and the passage to finite image in Proposition 7.1, and the numerical conditions of Sections 1 and 9. The winding identities assume the boundary formula of \cite{Sa} and the reversal rule, the sign of $s$ in (18) assumes the adjunction formula of \cite{BS}, the plane-curve condition assumes the genus formula, and the passage to finite image assumes finite image on a dense set of parameters, which the paper obtains from \cite{Bo} and \cite{K}. Checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_grothendieck-katz-p-curvature-generic-curves/tree/v1/lean}}
+
+\newpage
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}
+
+Vanishing \(p\)-curvature gives a local test for a differential equation in characteristic zero. A global difficulty is that torsion on a collection of generators need not imply finite monodromy. We will use the topology of a high genus surface twice. Several handles allow two paths to pass one another while retaining enough information to compute traces. The same handles, equipped with suitable winding data, allow us to restrict the collection of tests to the vanishing cycles of particular algebraic families.
+
+\begin{itemize}
+\tightlist
+\item
+  We give a quadratic bound for the large-genus problem in \cite[{Goal 3.3.4}]{L}. The rank-two theorem of \cite[{Theorem 1.1}]{PSW} covers all genera. Here the rank may grow with the genus, and the number of punctures is unrestricted.
+\item
+  We establish the same bound for two classes of embedded curves, including smooth plane curves. For plane curves of degree \(e\), for example, the condition is \((e-1)(e-2)\ge 16r^2\).
+\item
+  Our character theorem uses only \textbf{nonseparating} simple curves. One may even fix their winding residue in advance.
+\end{itemize}
+
+Let \(X\) be a smooth connected projective complex curve with distinct ordered points \(x_1,\ldots,x_n\), and write \(U=X\setminus\{x_1,\ldots,x_n\}\). We allow \(n=0\). For a vector bundle with algebraic connection \((E,\nabla)\) on \(U\), take a smooth model of the curve and the connection relative to a finitely generated integral subring \(R\subset\mathbb C\) over \(\mathbb Z\), localizing as necessary. Vanishing at almost all primes means that on reduction modulo every sufficiently large rational prime \(p\), for every local relative derivation \(D\), we have
+\[
+ \psi_p(D)=\nabla_D^p-\nabla_{D^p}=0. \tag{1}
+\]
+Here \(D^p\) is the iterate, again a derivation. This condition persists under enlargement of the ring and base change of a smooth relative model, as one can also see on local \'etale coordinates by testing the \(p\)-linear tensor on the coordinate vector field.
+
+\begin{stmt}{Theorem A}
+Suppose \(r\ge1\) and
+\[
+                           g=g(X)\ge 8r^2. \tag{2}
+\]
+In each of the following cases every rank \(r\) algebraic connection on \(U\) satisfying (1) at almost all primes has a full horizontal frame after a finite \'etale surjective base change.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The pointed curve is generic in \(\mathcal M_{g,n}\).
+\item
+  The curve is a generic smooth complete intersection of specified multidegree in projective space.
+\item
+  The curve is a generic member of an ample complete linear system with nonhyperelliptic general member on a smooth projective toric surface.
+\end{enumerate}
+\end{stmt}
+
+In cases 2 and 3 any marks are generic on the curve. Genericity in case 1 means that the classifying point lies over the generic point of the moduli space over \(\mathbb Q\). In case 2 one uses the open space of tuples of defining equations giving smooth intersections of the expected dimension. In case 3 use the linear system in the split toric model given by the fan and the divisor class. In both cases use the configuration space of ordered distinct points on the smooth members when \(n>0\). We allow base extension from the generic point to \(\mathbb C\) and isomorphic pointed curves. The connection may require further transcendental parameters.
+
+\begin{stmt}{Theorem B}
+Let \(S\) be an oriented surface of genus \(g\) with \(n\) punctures, and assume (2). Let \(w\) be any spin structure of finite order in the sense of \S{}5, with values in \(\mathbb Z/s\) for \(s\ge1\). For any \(a\in\mathbb Z/s\), the traces on the oriented nonseparating simple closed curves of winding \(a\) determine the character of any complex representation of \(\pi_1 S\) of rank \(r\). There is a finite determining list independent of the representation. If the trace takes only finitely many values on \textbf{all} those curves, the semisimplification has finite image.
+\end{stmt}
+
+Taking \(s=1\) gives the assertion without the winding condition. We prove character determination in \S{}\S{}2--5. In \S{}6 it gives the finite orbit required in \cite{LL}. This proves the assertion about semisimplification. Section 7 handles arbitrary extensions in the arithmetic problem by specialization. Sections 8--9 give the families to which the argument applies, using \cite{Sh} and the descriptions of vanishing cycles in \cite{Sa} and \cite{BS}.
+
+\section{Testing two representations at once}
+
+\subsection{Short words and open paths}
+
+Fix two rank \(r\) representations \(\rho_1,\rho_2\), with no semisimplicity assumption. Use row vectors, writing factors in order of traversal. We use the algebra, unit and functional
+\[
+ \mathcal A=M_r(\mathbb C)\oplus M_r(\mathbb C),\quad
+ d=\dim\mathcal A=2r^2,\quad
+ I=(I_r,I_r),\quad
+ \lambda(X,Y)=\operatorname{tr} X-\operatorname{tr}Y. \tag{3}
+\]
+For an oriented path \(u\) write \(T(u)\) for its pair of parallel transports in the corresponding local systems, in chosen bases at its ends. Thus \(T(u^{-1})=T(u)^{-1}\). Choose flat bases within any disk where paths are being changed. In these bases disk paths have transport \(I\). Arbitrary changes of the bases at the endpoints merely apply invertible linear maps to the transport spaces.
+
+A loop can be specified by fixed pieces joined by \(m\) directed paths \(u_i\). With the labels tracking the order of traversal, its trace difference is a linear functional of
+\[
+                       T(u_1)\otimes\cdots\otimes T(u_m)
+                              \ \in\ \mathcal A^{\otimes m}. \tag{4}
+\]
+Indeed, multiply the successive matrices with the fixed transports interposed and apply \(\lambda\). Thus in a linear identity for (4) we can attach arbitrary fixed continuations to the same labeled ends. In particular we can replace portions of two strands in the same loop. Coefficients can depend on \textbf{both} representations. At no point do we reconstruct traces by using different coefficients for the two representations.
+
+\begin{stmt}{Lemma 2.1}
+If the characters are distinct, then for any generating system, including inverses, they differ on a word of length \(m\) with \(1\le m\le d-1\).
+\end{stmt}
+
+\begin{proof}
+Let \(V_t\subset\mathcal A\) be the span of paired images of words of length at most \(t\) at a fixed base point. We have \(V_0=\mathbb C I\). Equality at any two consecutive stages makes the earlier space invariant by right multiplication by all generators, so \(V_{d-1}\) contains every group image. If \(\lambda\) is nonzero on this space, it is nonzero on one of the spanning words. It vanishes on \(I\).
+\end{proof}
+
+\subsection{A disk with handles}
+
+Here and below one may replace punctures by small deleted disks. We work in compact subsurfaces away from them. Cutting along proper arcs means keeping both banks as boundary. An arc is proper if it has its two ends on the boundary and is otherwise interior. We use the following elementary surface facts.
+
+\begin{itemize}
+\tightlist
+\item
+  In a connected surface of genus \(G\) with boundary, any boundary interval can access a subsurface of genus \(h\le G\) with one boundary by a thin strip. Indeed, isolate \(h\) handles by a separating circle in the interior, with connected exterior, and draw a simple arc from the interval to that circle in the exterior. Removing the subsurface and slitting the exterior along the arc leaves a connected surface. The slit joins different boundary components, so is nonseparating. Thickening this construction slightly has the same property.
+\item
+  The resulting piece attached to a small disk along the strip has a convenient model. Take an oriented disk and, in a free interval of its positively oriented boundary, place \(h\) consecutive blocks of four feet each. In each block attach two orientable bands to alternate feet. Each block adds a handle and leaves just one boundary component. The classification of compact oriented surfaces gives this model relative to the rest of the disk. The strip is included in the disk, so transports are trivialized all the way out to the feet.
+\item
+  Cutting along a nonseparating proper arc reduces genus by at most one. With both ends on one boundary component it adds a boundary component and lowers genus by one. Between distinct boundary components it merges them and preserves genus. These statements follow from the boundary count and the increase of Euler characteristic by one.
+\end{itemize}
+
+Call two marked endpoints in the disk part adjacent if the interval between them under consideration contains no other marked endpoints.
+
+\begin{stmt}{Lemma 2.2}
+For two adjacent endpoints in a collar of a boundary interval, in genus at least \(d\), the transport of the short collar arc lies in the linear span of transports of nonseparating proper arcs with the same directed ends. The change is confined to a small disk at the interval, a strip leaving the disk through its interior frontier, and \(d\) handles. The exterior in the preceding construction stays connected.
+\end{stmt}
+
+\begin{proof}
+In the model use one band per block, directed from its earlier to its later foot in the positive order. Denote its transport by \(B_i\) and set \(P_i=B_1\cdots B_i\), \(P_0=I\). For \(1\le j\le i\le d\), traverse the bands \(j\) through \(i\) consecutively. From the endpoint just before the blocks go to the first foot, and from the last foot go to the other endpoint, using disk chords also between successive bands. These chords are disjoint, and the path uses each selected band just once. The arc is nonseparating in the piece. For example, close it in the disk and test its homology against the other handle generator of the first selected block. The intersection number is a unit. Equivalently its relative homology class in the piece is nonzero. Cutting the piece along it thus keeps the piece connected and attached to the connected exterior.
+
+In this direction its transport is \(P_{j-1}^{-1}P_i\). Some \(P_i^{-1}\) lies in the span of its predecessors since there are \(d+1\) inverse prefixes. Multiplication on the right by \(P_i\) gives the identity in the asserted span. For travel in the reverse direction use instead \(P_i\) in the span of preceding \(P_{j-1}\) and multiply on the left by \(P_i^{-1}\).
+\end{proof}
+
+\section{Two disjoint paths in place of a crossing}
+
+\subsection{The paths}
+
+Let four distinct endpoints \(A,B,C,D\) occur in this positive cyclic order in a disk. The original two transverse strands connect \(D\) with \(B\) and \(C\) with \(A\). Access
+\[
+                              h=2d-1 \tag{5}
+\]
+handles through the sector from \(D\) to \(A\). We can choose any one of the four sectors by cyclically labeling the crossing. In the disk model of \S{}2.2 the entire positive order is
+\[
+ A,\ B,\ C,\ D,\quad
+ b_1^+,a_1^+,b_1^-,a_1^-,\quad \ldots,\quad
+ b_h^+,a_h^+,b_h^-,a_h^- .
+ \tag{6}
+\]
+Write \(B_i\) for transport through the \(b_i\) band from plus to minus and \(A_i\) for transport through the \(a_i\) band in the same convention. The signs here specify feet. They do not prescribe the orientations of the two original strands.
+
+For every \(1\le j\le i\le k\le h\) there is a pair of disjoint arcs with the following routes in the indicated directions.
+\[
+ \begin{aligned}
+ D\longrightarrow B &: \quad b_j,b_{j+1},\ldots,b_i,\\
+ C\longrightarrow A &: \quad a_i,a_{i+1},\ldots,a_k .
+ \end{aligned}
+ \tag{7}
+\]
+All visits are from plus to minus. Use disjoint disk chords between visits and at the two ends of each route. To check this, \(D\) joins \(b_j^+\), and the chords from \(b_t^-\) to \(b_{t+1}^+\) end no later than \(b_i^+\). The chord from \(C\) to \(a_i^+\) encloses this entire list. The chord from \(b_i^-\) back to \(B\) encloses that one. The second list from \(a_t^-\) to \(a_{t+1}^+\) starts at \(a_i^-\) and lies outside the preceding chords. Finally the chord from \(a_k^-\) to \(A\) encloses everything. This also treats \(j=i\) or \(k=i\), with the corresponding list empty. The chords may be rounded at the feet without changing transports.
+
+For example, take \(j=i-1\) and \(k=i+1\) and erase all unused feet. The following diagram gives the cyclic order in the first row. Equal numbers in the second row are the two ends of a disk chord. The bands themselves join like letters with the same subscript and opposite signs.
+\[
+ \begin{array}{cccccccccccc}
+ A&B&C&D& b_{i-1}^+& b_{i-1}^- & b_i^+& a_i^+& b_i^-& a_i^-& a_{i+1}^+& a_{i+1}^-\\
+ 1&2&3&4&4&5&5&3&2&6&6&1
+ \end{array}
+\]
+The only block used by both routes is \(i\). Its two bands are disjoint even though their feet alternate.
+
+The surface obtained by cutting this piece along the two arcs is connected. Indeed the four ends alternate on its single boundary. If the first arc separated, the other arc would have its ends on different sides and could not miss the first. Cutting along the first therefore leaves a connected surface with the second arc joining different boundary components. Cutting along the second preserves connectedness.
+
+\subsection{A simultaneous linear identity}
+
+\begin{stmt}{Lemma 3.1}
+In either orientation of each strand, the transport tensor of the crossing is a linear combination of the tensors of the disjoint pairs (7), with each strand oriented to agree with the original one.
+\end{stmt}
+
+\begin{proof}
+In flat disk bases the desired tensor is \(I\otimes I\). Take
+\[
+ P_t=B_1\cdots B_t,\qquad Q_t=A_1\cdots A_t,\qquad P_0=Q_0=I.
+\]
+We need a single central block \(i\). For the first strand we proceed in increasing order of indices.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(D\to B\), require \(P_i^{-1}=\sum_{j\le i} c_j P_{j-1}^{-1}\). Multiply on the right by \(P_i\) to obtain \(I=\sum_{j\le i} c_j P_{j-1}^{-1}P_i\).
+\item
+  For \(B\to D\), require \(P_i=\sum_{j\le i} c_j P_{j-1}\). Multiply on the left by \(P_i^{-1}\) to obtain \(I=\sum_{j\le i} c_j P_i^{-1}P_{j-1}\).
+\end{itemize}
+
+Only the requirement for the chosen direction is imposed. It fails at most \(d-1\) times, by counting dimension increases starting from the nonzero prefix \(P_0\) or its inverse. For the second strand proceed in decreasing order, starting with \(Q_h\) or its inverse.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(C\to A\), require \(Q_{i-1}=\sum_{k\ge i} e_k Q_k\). Multiply on the left by \(Q_{i-1}^{-1}\) to obtain \(I=\sum_{k\ge i} e_k Q_{i-1}^{-1}Q_k\).
+\item
+  For \(A\to C\), require \(Q_{i-1}^{-1}=\sum_{k\ge i} e_k Q_k^{-1}\). Multiply on the right by \(Q_{i-1}\) to obtain \(I=\sum_{k\ge i} e_k Q_k^{-1}Q_{i-1}\).
+\end{itemize}
+
+Again there are at most \(d-1\) failures. By (5) some \(i\) meets both requirements. Writing \(U_{ji},V_{ik}\) for the resulting directed paths in (7), we get
+\[
+ I\otimes I=\sum_{j=1}^i\sum_{k=i}^h c_j e_k\,T(U_{ji})\otimes T(V_{ik}).
+ \tag{8}
+\]
+Every combination of these two indices occurs geometrically, which is why the two sums can be multiplied. In particular reversing a direction involved a fresh dependence among prefixes, with no attempt to invert a linear identity.
+\end{proof}
+
+\section{Matching endpoints and recovering the character}
+
+\subsection{Reusing the handles}
+
+\begin{stmt}{Lemma 4.1}
+On a connected compact oriented surface of genus \(H\) with one boundary, mark \(2m\) distinct points on a boundary interval, in \(m\) ordered pairs with specified directions. Trivialize both systems in a disk collar of the interval. If
+\[
+                             H\ge m+2d-1, \tag{9}
+\]
+then \(I^{\otimes m}\) is in the span of (4) for systems of pairwise disjoint proper arcs realizing exactly this matching, with connected cut surface.
+\end{stmt}
+
+\begin{proof}
+First arrange the labels so that the two ends of each arc are neighbors, using disjoint small intervals for different pairs. The initial arcs run in the collar, with identity transports. Replace them successively by Lemma 2.2. At each step work on the surface cut along the previously replaced arcs. After \(t\) such cuts the surface is connected of genus at least \(H-t\). The unused short arcs can be kept in arbitrarily small disjoint boundary collars, away from the interval between the two tips being treated. Removing those collars does not diminish the genus. Consequently at least \(d\) handles are accessible and we obtain the assertion for neighboring pairs. At each step use linearity in the slot being changed.
+
+Consider now a system with connected cut surface. We claim that we can interchange two neighboring labeled ends belonging to \textbf{different} arcs, expressing the old tensor in the span for the new arrangement. The factors continue to be indexed by arc labels. Work in the original collar with the same flat bases. Take a tiny half-disk against the physical boundary, containing just the two tips and the interval between them. There are two contacts on the physical boundary and two contacts on the interior frontier of the half-disk. Keep the latter fixed. Joining to the transposed physical endpoints gives a single crossing in this disk. Both tip transports are still identities, whether the tips occur at the starts or at the ends of the directed arcs.
+
+Use the interval \textbf{on the interior frontier between the two fixed contacts} for the strip. Label these contacts \(D,A\) in the cyclic order (6), so \(B,C\) are the two physical endpoints. The strip goes into the surface through this interior interval. The old cut surface is connected of genus at least \(H-m\ge 2d-1\). Enlarge the half-disk through the indicated interval by the strip and the handles of \S{}3. The following details ensure that these handles remain available at the \textbf{next} interchange.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  In the cut surface the half-disk with its two old tips cut open consists of three boundary patches. Their attaching intervals lie on the boundary of the cut surface, one between the tips and the others on their outer sides. The middle patch has the physical boundary interval between the tips on one side and the indicated frontier interval on the other. Trimming the patches just shortens a collar. This can be done with the tips straight and transverse to the boundary. The three patches are separate even if they meet the same boundary component elsewhere. To arrange this half-disk one first takes a thin collar in which all tips are straight. Adjacency ensures that no third arc enters the patch. The exterior is connected and has the same genus.
+\item
+  In this trimmed cut surface take an interior genus \(2d-1\) piece with one boundary and connected exterior. Join its circle by a strip to the trimmed interval of the middle patch. The strip runs between distinct boundary components after the piece is taken out. Cutting along the strip therefore leaves the exterior connected. On regluing the old cut banks this constructs an enlarged disk with handles disjoint from all retained portions of the arcs. The exterior cut along the retained portions is precisely the connected region just described, up to collars.
+\item
+  Use (8) inside the enlarged disk. For each term the new local cut surface is connected by alternation of the endpoints. It meets the connected exterior along open intervals of the interior frontier away from the two fixed contacts. Gluing gives a connected cut surface for the new system.
+\end{enumerate}
+
+Multiplying by the retained transports on the appropriate sides gives the tensor identity for the full arcs. No new factor is introduced. Each new system still consists of exactly \(m\) disjoint arcs, and hence has at least \(H-m\) genus after cutting.
+
+Choose the internal order within each initial pair to be its order in the desired arrangement. Sort the resulting list by interchanging adjacent inversions. No two ends of the same arc ever need to exchange positions. Repeatedly applying the claim gives the result.
+\end{proof}
+
+\subsection{Closing the paths in a prescribed order}
+
+\begin{stmt}{Proposition 4.2}
+Under (2), the difference of traces on any word of length at most \(d-1\) in standard surface generators is a linear combination of differences of traces on oriented nonseparating simple loops.
+\end{stmt}
+
+\begin{proof}
+Use a standard bouquet with one pair of interleaving petals for each handle and a peripheral petal for each puncture. The pairs occupy separate blocks in the cyclic order at the vertex. Peripheral petals bound disjoint punctured disks away from the vertex. It suffices that these loops generate, with no freeness required. In positive length \(m\le d-1\), retain the two petals of every handle used in the word and all the peripheral petals. Write \(l\le m\) for the number of retained handles.
+
+A small regular neighborhood of the retained bouquet, enlarged out to the punctures along the peripheral annuli, has genus \(l\) and one outer boundary. This can be seen by attaching the interleaved pairs of bands to the vertex disk and attaching the peripheral bands each in its own interval. The remaining compact surface is connected of genus \(g-l\). There is a free gap between band feet where the vertex disk meets the outer boundary. Push the complementary surface slightly into its own interior and join it to the vertex disk by a single thin strip through this gap. This leaves the rest of the vertex disk boundary free even if it originally met the complementary surface in several intervals. The resulting subsurface has one boundary and genus \(H=g-l\). All the original petal contacts can be put in a single interval of that boundary in the disk, by using a single attachment gap. Thus their bases are compared in the original disk even if the omitted petals were interspersed among the others.
+
+For each letter run a separate copy along the corresponding band outside the vertex disk. Use parallel lanes for repeated letters, including inverse occurrences, with distinct endpoints. In the disk join the end of each letter to the start of the next, cyclically. Disk joins recover the word up to free homotopy. Their order of attachment is fixed, but we impose no disjointness yet. Since \(g\ge4d\),
+\[
+                 H-m=g-l-m\ge 4d-2(d-1)>2d-1.
+\]
+Apply Lemma 4.1 to these \(m\) directed joins and use the linear functional in (4). In each term the joins and the exterior lanes form a single embedded circle, since the matching still follows the same cyclic word. It is nonseparating. In the connected cut surface join the two banks of one connector at corresponding interior points by a path otherwise in the interior. After gluing this gives a transverse test loop meeting the circle once and avoiding all the exterior lanes. The word of length zero has trace difference zero.
+\end{proof}
+
+By Lemma 2.1, agreement on all nonseparating simple loops gives agreement of the entire characters. The next step reduces these tests further.
+
+\section{Controlling the winding number}
+
+\subsection{Conventions and choice of handles}
+
+For \(s\ge1\) use a class on the unit tangent bundle
+\[
+ w\in H^1(UTS,\mathbb Z/s),\qquad
+ w(\text{positive fiber})=1. \tag{10}
+\]
+Evaluate it on the forward tangent lift of an oriented immersed circle, writing the value as \(w(c)\). For an embedded circle bounding a disk on its left this gives \(+1\). Reversal negates winding, since rotation by a half-turn on the tangent circles is homotopic to the identity. If a compact subsurface \(F\) lies to the left of its oriented boundary components \(c_j\), we have
+\[
+                             \sum_j w(c_j)=\chi(F). \tag{11}
+\]
+This is homological coherence, with the conventions of \cite[{Definition 3.1, Theorem 3.5 and Proposition 3.8}]{Sa} and \cite[{Definition 3.2, Remark 3.3 and Proposition 3.6}]{BS}. A nonseparating simple curve is admissible when \(w(c)=0\) \cite[{Definition 3.16}]{Sa}. In the geometric applications the class is given on the \textbf{closed} surface. Its restriction to the complement of the marks is used unchanged, so that a small positive circle around a mark still has value one. The argument below needs (10) only on the punctured surface.
+
+We record the sign in the operation of connecting two disjoint curves by a band. If the band joins their left sides and the resulting third cuff \(z\) has the pants on its right, then \(x,y,-z\) have the pants on their left. Thus (11) gives
+\[
+                       w(z)=w(x)+w(y)+1. \tag{12}
+\]
+This is \cite[{Lemma 3.13}]{Sa}. We will also use twists of \(y\) about \(x\) when they meet once. The intersection term in twist-linearity is written with \(y,x\) in that order in \cite[{Definition 3.1}]{Sa} and with \(x,y\) in \cite[{Definition 3.2(b)}]{BS}. We choose the twist or its inverse to add \(w(x)\) to \(w(y)\). For either sign of the intersection both integer shears are available, and no identification of signed twist conventions is required.
+
+\begin{stmt}{Lemma 5.1}
+In a genus-two block with one boundary there is an embedded torus with one boundary whose two crossing generators can be oriented with windings \(+1,+1\) and either prescribed intersection sign.
+\end{stmt}
+
+\begin{proof}
+Choose disjoint one-holed tori in this block. In each, start with a pair meeting once. Lift the winding residues to two integers and apply the Euclidean algorithm by integral shears. Each shear is induced on the pair by twisting one member about the other and leaves the pair intersecting once. Reducing the integer calculation modulo \(s\) gives a nonseparating curve of winding zero on each torus. This includes the case of two zero lifts.
+
+Join the two curves by a strip, orienting them with the strip on their left. Formula (12) gives a curve \(z\) of winding one. Its homology class is the sum of the two oriented classes, by the same boundary relation. It has nonzero projection to each handle summand of the genus-two block, so it is nonseparating there. Choose a simple dual crossing it once, oriented for the required intersection sign. Twist this dual about \(z\) to make its winding one. Their regular neighborhood is the desired torus.
+\end{proof}
+
+\subsection{Relative winding of the disjoint paths}
+
+Choose \(h\) such tori in disjoint genus-two blocks, with access from a common disk as in (6). To see the marking explicitly, take the usual one-vertex model of each torus from the two generators in Lemma 5.1. Arrange the intersection sign so that its oriented outgoing and incoming half-edges occur in the positive order \(b^+,a^+,b^-,a^-\). A strip enters the vertex in the gap just before \(b^+\). This gap reaches the boundary of the regular neighborhood. The complement of the torus inside its block is connected, so the strip can be continued to the common disk. These strips can be taken disjoint by first placing the genus-two blocks along a disk, then choosing the strips inside their individual blocks. Enlarging the disk along the strips to the vertex disks gives (6). Each oriented band closed up by a chord from minus to plus in the enlarged disk represents its chosen oriented generator.
+
+\begin{stmt}{Lemma 5.2}
+With these choices, each directed detour in (7) has the same relative tangent winding as the short disk strand with the same ends. The statement holds independently for the two strands and for both orientations.
+\end{stmt}
+
+\begin{proof}
+Compare paths with the same initial and final tangent directions by taking the difference of their lifted chains in \(UTS\). Its evaluation under \(w\) can be computed by closing both paths with the same return and making the same turns at the two junctions. Use transverse end directions, directed into the disk at the start and out at the finish. All short joining segments may be smoothed in small endpoint collars without an extra turn. The disk strands can be taken as simple chords. For the first detour close from \(B\) to \(D\) along the positive disk boundary, pushed slightly inside and rounded. For the second close from \(A\) to \(C\) in the same manner. In each computation ignore the other strand. The simple disk chord with its return bounds a positive disk.
+
+For a detour using \(t\) bands consider just the disk and these bands, omitting all others. Their selected feet occur in pairs, plus then minus, in the positive boundary order. This is a planar surface with \(t+1\) boundary circles. On its outer component with the surface on the left, one follows the disk boundary forward, crosses each band from plus to minus, and continues forward. Up to isotopy this is the closed detour. Indeed all the chords between the selected bands and at the ends can be pushed to these boundary segments in the disk. For each band the inner circle, oriented with the surface on the left, traverses the band from minus to plus and returns along the intervening disk boundary. It is the \textbf{negative} of the chosen closed core. Thus (11) gives
+\[
+ w(\text{closed detour})-\sum_{\nu=1}^t w(\text{positive core}_\nu)
+                  =1-t,\qquad w(\text{closed detour})=1. \tag{13}
+\]
+Here a positive core means the chosen plus-to-minus generator. For \(t=1\) the surface is an annulus of Euler characteristic zero, so the outer winding equals the core winding. In the pair of pants case the outer component in this computation has the surface on its left, which explains the change of sign from (12). The disk and detour closures have equal winding. Reversing a path and its comparison changes the relative value by a sign and hence preserves zero.
+\end{proof}
+
+\subsection{A curl followed by disjoint replacement}
+
+\begin{stmt}{Proposition 5.3}
+The trace difference on any oriented nonseparating simple loop \(c\) is a linear combination of trace differences on oriented nonseparating simple loops with winding \(w(c)+1\).
+\end{stmt}
+
+\begin{proof}
+Insert a small positive curl in a disk away from the punctures, with one transverse double point. This is a homotopy of paths relative to the ends, so the transports are unchanged. In a planar tangent trivialization the inserted turn adds one positive revolution to the tangent path. Formula (10) therefore gives winding \(w(c)+1\) for the immersion. We only use the immersion to measure this change and to specify the two crossing strands.
+
+Take a small crossing disk. Outside it there is a short arc forming the curl and a long arc following the rest of \(c\). A sector exterior to the curl can access the handles in the complement of \(c\). More explicitly, a small neighborhood of the immersed loop is obtained from an annulus about \(c\) by removing one disk for the small face of the curl. The exterior of the annulus is connected of genus \(g-1\) because \(c\) is nonseparating. Choose a sector running into this exterior and label it from \(D\) to \(A\). The required number of handles for Lemma 5.2 is available since
+\[
+             g-1\ge 8r^2-1\ge 2(2d-1)=8r^2-2. \tag{14}
+\]
+Keep the other portions of the immersion fixed. Resolve the two strands by (8), with their given directions. This gives the trace identity by (4). Each term is a single embedded loop because the same ends are joined with the same matching and the only double point has been removed. Its nonseparation can be tested inside the replacement piece itself. The connected local cut surface supplies a path joining the two banks of one strand, meeting no other cut bank. After gluing, this gives intersection one up to sign. Finally Lemma 5.2 keeps the contribution of each strand to the tangent lift unchanged relative to its ends. The resulting loops have winding \(w(c)+1\).
+\end{proof}
+
+Iteration at most \(s-1\) times gives any residue. The iteration uses a new choice of blocks in the complement of each current simple curve, so the bound (14) has no factor depending on \(s\). Combining the proposition with Proposition 4.2 and Lemma 2.1 proves the character determination in Theorem B.
+
+\section{Finite traces and finite image}
+
+Fix \(w,a\). On the product of two rank \(r\) representation varieties consider the regular functions
+\[
+                  (\rho,\sigma)\longmapsto
+                 \operatorname{tr}\rho(c)-\operatorname{tr}\sigma(c) \tag{15}
+\]
+for oriented nonseparating simple curves \(c\) of winding \(a\). One may choose arbitrary base paths. Matrix inversion is regular on the general linear group, and the surface group is finitely presented. Thus the coordinate ring is Noetherian. The ideal generated by (15) is generated by a finite sublist, since each member of a finite generating set uses only finitely many of the original functions. Equality of the traces on this list implies equality on the full test set and hence equality of characters.
+
+Equal characters give isomorphic semisimplifications. For clarity, take the finite dimensional complex algebra spanned by the paired group images on the two semisimplifications. Its faithful direct sum module is semisimple, since invariant subspaces for this algebra are exactly those for the group. Its radical is therefore zero. On the product of full matrix algebras in its semisimple decomposition, equality of the two trace functionals on group images gives equality on every central primitive idempotent. The resulting equalities are precisely equality of multiplicities times the corresponding simple dimensions.
+
+Now suppose the trace values on the full test set form a finite set \(F\). Pass to the semisimplification \(\rho^{\mathrm{ss}}\), keeping all traces. The stabilizer of \(w\) in the mapping class group has finite index. Indeed the group acts on the finite set of classes in (10), by the induced action on tangent directions. The unit tangent bundle has finitely generated fundamental group. Each translate of \(\rho^{\mathrm{ss}}\) under this stabilizer takes values in \(F\) on the finite trace list. There are finitely many such tuples, each determining at most one semisimple conjugacy class. Passing from the stabilizer to the full mapping class group still gives a finite orbit. This argument works with either convention on permuting punctures, since fixing all punctures individually imposes only a finite-index condition.
+
+We apply \cite[{Definition 1.1.1 and Theorem 1.2.1}]{LL} to this conjugacy class. The theorem requires a finite orbit and \(r<\sqrt{g+1}\). Here \(g+1\ge 8r^2+1>r^2\). Thus \(\rho^{\mathrm{ss}}\) has finite image, proving Theorem B.
+
+\begin{stmt}{Corollary 6.1}
+In the same range, if the monodromy of each admissible loop has finite order, the semisimplification has finite image.
+\end{stmt}
+
+\begin{proof}
+Let \(K\) be the field generated over \(\mathbb Q\) by the entries of the generator images. It is a finite extension of a purely transcendental field \(K_0\) in finitely many variables. For each eigenvalue \(\zeta\) on the test set, torsion gives a root of unity, and since \(\mathbb Q\) is algebraically closed in the purely transcendental field \(K_0\),
+\[
+ [\mathbb Q(\zeta):\mathbb Q]=[K_0(\zeta):K_0]
+                         \le r[K:K_0]. \tag{16}
+\]
+There are only finitely many roots of unity of bounded degree, by the cyclotomic degree formula. Traces are sums of \(r\) of them. Apply Theorem B with \(a=0\).
+\end{proof}
+
+In this argument the torsion orders need not be given in advance. A finite orbit of the original possibly nonsplit representation has not been assumed or deduced.
+
+\section{From semisimple to arbitrary monodromy}
+
+\subsection{A common kernel on a parameter neighborhood}
+
+We explain a specialization argument to handle the extension classes. We will use the number-field result of Bost only at algebraic points.
+
+\begin{stmt}{Proposition 7.1}
+Let a family of smooth geometrically connected projective curves with disjoint marked sections, and a relative algebraic connection on the complement, be given over a smooth integral parameter variety over a number field. Suppose that they have a model satisfying (1) at almost all primes. Suppose also that at complex points over the generic point of the parameter variety the semisimplified fiber monodromy has finite image. Then at each such point the connection becomes trivial on a finite \'etale cover of the punctured fiber.
+\end{stmt}
+
+\begin{proof}
+We may shrink about the generic point and take an integral affine model as above. Fix one of the specified complex points \(b_0\). Work on a small connected analytic ball \(V\) about \(b_0\) on the complex base. The smooth proper family with its marked sections is differentiably locally trivial as a family of pairs. For instance one can lift coordinate vector fields, choosing the lifts tangent to the sections there, and integrate along radial paths using compactness. After shrinking \(V\), take a local holomorphic base section disjoint from the marks, and include it in the trivialization. Use a holomorphic frame there. We obtain representations \(\rho_b\) of a common group \(\Pi\) for \(b\in V\).
+
+For each fixed loop \(u\) the entries of \(\rho_b(u)\) are holomorphic in \(b\). Locally along a representative, use finitely many relative coordinate disks and subdivide the loop. Continue each subdivision point by a holomorphic section in the overlap, using the base section at the ends. In each disk the fundamental matrix with specified initial value is holomorphic in the fiber coordinate and the parameters by the local power series solution, or by locally uniformly converging successive integrations. Composing with the transition functions gives holomorphic transport along the prescribed homotopy class. This works near every point of \(V\). No horizontal connection in the base directions is required.
+
+Points in \(V\) lying over the generic point form a comeager set. Its complement is covered by the complex loci of countably many proper algebraic subsets defined over the number field, each nowhere dense. For each \(u\), the holomorphic function \(b\mapsto\operatorname{tr}\rho_b(u)\) takes values on that comeager set in the countable set of sums of \(r\) roots of unity. If nonconstant, all the corresponding level sets would be closed nowhere dense in \(V\), contradicting Baire\textquotesingle s theorem. Thus every trace is constant. The conclusion also holds on a zero-dimensional chart.
+
+By the character argument of \S{}6, all \(\rho_b^{\mathrm{ss}}\) on this ball are isomorphic. Set
+\[
+                N=\ker(\rho_{b_0}^{\mathrm{ss}})\subset\Pi. \tag{17}
+\]
+This is a common normal subgroup of finite index. At each point choose a composition series for the full representation. Every member of \(N\) acts trivially on every successive quotient. Consequently \(\rho_b(N)\) is simultaneously upper unitriangular in a suitable basis at \(b\), and is solvable. Neither this basis nor the filtration needs to vary holomorphically.
+
+\subsection{Number-field fibers and the original connection}
+
+Algebraic points of \(V\) are analytically dense. Use \'etale coordinates over a number field on the smooth base, taking a local analytic inverse. Points with algebraic coordinates are dense in the target and their lifts are algebraic by quasi-finiteness. At any such point \(b\) the fiber and connection descend to a number field \(K_b\). Indeed the values of finitely many generators of the affine model are algebraic and become integral after inverting finitely many primes. Pullback gives a model over the corresponding localized ring of integers. Condition (1) on the original spread implies vanishing after every such specialization outside finitely many primes of \(K_b\). Concretely, at a prime over \(p\) away from the denominators, the reduced model is obtained from the characteristic \(p\) spread by the residue map, so its relative tensor is the pullback of zero. The finite exceptional set may depend on \(b\). After inverting these primes the specialized connection is globally nilpotent over the localized ring of integers of \(K_b\). Thus \cite[{(13.0.1)}]{K} gives regular singularities at every place of the fiber function field, already before we apply Bost (this is the regularity used in the \(\mathrm{GL}_r\) formulation).
+
+Apply \cite[{Theorem 2.9 and the paragraph immediately following it, p. 178}]{Bo} to the smooth connected open curve over \(K_b\). For a linear group the paragraph gives the formulation for \(\mathrm{GL}_r\) when for a complex embedding the analytic image contains a solvable subgroup of finite index. The embedding from \(b\) suffices and \(\rho_b(N)\) is such a subgroup by (17). The vector bundle gives the frame bundle with its induced flat connection. Under the faithful defining representation the principal \(p\)-curvature is tested by the same operator (1), as is seen by applying the lifted derivations to the frame coordinates. Thus the theorem gives a trivialization after finite \'etale pullback, in particular finite analytic image. The solvability used here is that of a finite-index subgroup of the image. We have no solvability hypothesis on \(\mathrm{GL}_r\) itself.
+
+A unipotent matrix of finite order in characteristic zero is the identity. Hence for each \(u\in N\), \(\rho_b(u)=1\) at every algebraic point of \(V\). By density and continuity this holds at \(b_0\) too. Thus the original image factors through the finite group \(\Pi/N\).
+
+Finally \cite[{(9.0)--(9.1) and Theorem (13.0), part (13.0.1)}]{K} gives regular singularities. Indeed the localized integral base is the spectrum of a characteristic-zero domain of finite type over \(\mathbb Z\). The open smooth relative curve has geometrically connected generic fiber. Vanishing of \(p\)-curvature at every remaining prime implies global nilpotence. The theorem gives regular singularity at every place of the function field of the generic curve over the base function field. In particular this holds at the deleted sections, and a lattice stable under the logarithmic derivative there remains so after scalar extension to \(\mathbb C\). On the smooth complex curve over \(b_0\) the connection is therefore regular singular, so its finite analytic image gives algebraic triviality on a finite \'etale cover by \cite[{\S{}2.4.1, p. 176, conditions 1 and 4}]{Bo}. This proves the proposition.
+\end{proof}
+
+\section{Vanishing cycles on a parameter space}
+
+\subsection{Generic moduli and the nodal criterion}
+
+Spread out the given curve, sections and connection together, enlarging \(R\) to include the data witnessing genericity and the pointed isomorphism if needed. Over characteristic zero we can pass to a smooth open of the parameter variety of this spread and to a geometrically integral component over a number field. More explicitly one can include the algebraic constants of the finitely generated field of definition and localize. The given embedding into \(\mathbb C\) still gives a point over the generic point. The original relative vanishing of \(p\)-curvature persists.
+
+In case 1 of Theorem A every complex point over that generic point still gives a generic pointed curve. By \cite[{Theorems 1.1 and 1.3}]{Sh}, for the proper and punctured cases respectively, every simple closed loop has monodromy of finite order (for the nonseparating loops needed here, the punctured case also follows directly from the nodal criterion of \S{}8.2 and Lemma 8.1 applied over a fine open of \(\mathcal M_g\) meeting \(\Delta_{\mathrm{irr}}\), since the mapping class group acts transitively on nonseparating curves). Apply Corollary 6.1 with \(s=1\) and then Proposition 7.1. This proves case 1.
+
+For the other cases we use the following form of \cite[{Definition 3 and Theorem 2.1}]{Sh}. Take an algebraic family of curves over a variety over a number field, smooth over an open set, with a nodal fiber at a boundary point. Let the relative connection on the smooth part have vanishing \(p\)-curvature at almost all primes. If an embedded circle in a smooth fiber contracts to the node through circles embedded in smooth fibers, its monodromy has finite order. The continuous family of circles is allowed to lie over a path. A preliminary isotopy in the initial fiber makes no difference. In the local equation at the node a positive integral power of a parameter is allowed \cite[{\S{}5.1}]{Sh}. In particular base change ramified at the boundary is compatible with this use of the theorem. The curve may be open, as also in \cite[{\S{}6}]{Sh}. We use only deletions of disjoint sections through the smooth locus.
+
+\subsection{Adding marks to a vanishing path}
+
+Consider a smooth parameter space \(P\) for a family of smooth projective curves, extended across a smooth divisor of one-node fibers in a larger space \(\bar P\). Take both spaces and the family over a number field. We can use just an open part of the divisor, with a transverse smoothing parameter. Write \(P_n\) for the ordered configuration space of the \(n\) marks in the smooth fibers and \(\bar P_n\) for the analogous configuration space of distinct points in the smooth loci, allowing nodal fibers. Its boundary is smooth at the parameters under consideration because \(\bar P_n\to\bar P\) is smooth there.
+
+Suppose a nonseparating simple circle \(c\) misses the marks and becomes a vanishing cycle upon forgetting them. We claim it contracts in the family with the marks removed over \(\bar P_n\). To see this, choose a vanishing path in \(\bar P\) and a family of circles starting at the given circle. We may prepend an unmarked isotopy to a chosen vanishing representative, moving the marks along by ambient isotopy. An isotopy of an embedded circle extends to the surface, for instance by extending its velocity field in a tubular neighborhood. Use the same procedure in local trivializations along the smooth part of the path to transport the marks away from the moving circle.
+
+Near the end take the standard shrinking circle in a nodal annulus. For a nonseparating vanishing cycle its complement is connected. While holding the circle fixed in a nearby smooth fiber we may move all marks in its complement into small disjoint disks away from the node and the neck. The ordered configuration space of a connected surface is path connected, by moving one point at a time via spare positions and avoiding a finite set. Continue by local sections in those disks to distinct smooth points of the nodal fiber. This constructs the required path with precisely the initial marks and circle. We used freedom to vary the marks, without requiring any isotopy rel marks between different lifts of an unmarked curve.
+
+\subsection{Lifting to the field of definition of the connection}
+
+\begin{stmt}{Lemma 8.1}
+Suppose the family with its marks and a relative connection satisfying (1) at almost all primes is given on a smooth integral variety \(B\) over a number field, dominating \(P_n\), by pullback of the pointed curves. The connection itself need only be given on this pullback. At every complex point over the generic point of \(B\), each loop of \S{}8.2 has finite order in the monodromy of the connection.
+\end{stmt}
+
+\begin{proof}
+Enlarge the number field of constants if necessary. Choose a transcendence basis of the function field of \(B\) over that of \(P_n\), of size \(q\). Its functions give a rational dominant map to
+\[
+            Y=P_n\times\mathbb A^q,\qquad
+            \bar Y=\bar P_n\times\mathbb A^q.
+\]
+The function field extension over \(Y\) is finite separable. Normalize \(\bar Y\) in that extension to get a finite morphism \(\bar B'\to\bar Y\). Over a dense open \(Y^0\) of \(Y\) this is finite \'etale and its entire inverse image identifies with an open of \(B\). Indeed a birational identification exists on dense opens over \(Y\), and one also removes the image, under the finite map, of the remaining proper closed subset upstairs. That image is closed of smaller dimension. The initial point gives a point \(b\) in this inverse image.
+
+Start the path of \S{}8.2 in \(Y\) with the specified affine coordinates, kept constant initially along the whole path. We describe carefully its adjustment to \(Y^0\).
+
+\begin{itemize}
+\tightlist
+\item
+  Near the endpoint one may move along the one-node divisor to a general nearby point on the same local branch. Over a small transverse disk the vanishing circle is the core of the smoothing annulus, unique up to isotopy in the annulus. In coordinates \(xy=t\) one may use \(|x|=|y|=|t|^{1/2}\). Changing the limiting parameter slightly and continuing the approach in this neighborhood gives the same transported isotopy class. Marks stay away from the node. Choose the new endpoint outside the closure of \(Y\setminus Y^0\), which cannot contain a boundary divisor since every component of that closure has smaller dimension than \(\bar Y\) and meets \(Y\). We may also avoid all exceptional subsets of the boundary obtained by shrinking about its generic point.
+\item
+  Take a short final radial path transverse to the divisor. The preceding compact portion in \(Y\) can be perturbed rel ends into \(Y^0\) in its homotopy class in \(Y\). In coordinate balls one may subdivide and move the break points into the open, then join them in the balls avoiding the complex subvariety. For example, on a complex line through two such points the excluded set is discrete in the ball. This changes no transported isotopy class in the smooth pointed family. Any required final isotopy to the selected annular core can be inserted before contraction.
+\end{itemize}
+
+Lift the path up to its endpoint from \(b\) by the finite covering over \(Y^0\). The lift extends continuously to the endpoint. Indeed the finite normalization is proper. The cluster set of the lift there is nonempty and connected, as the intersection of nested closures of connected tails in a compact inverse image. It lies in a finite fiber and thus consists of one point. At a general boundary point as chosen above the normal variety upstairs is smooth at each point above it, the reduced inverse divisor is smooth there, and the pullback of the transverse parameter is a unit times a positive power of a local parameter. This follows by working at the generic points of the inverse divisors, using normality in codimension one and removing the images of their bad loci. Locally analytically absorb the unit into the parameter.
+
+Pull back the curve family including its nodal fiber and delete the marked sections. We can restrict \(\bar B'\) to the inverse image of \(Y^0\) together with the good boundary under discussion, removing the closed exceptional sets over the number field. On this open base the smooth part of the family carries exactly the connection from the spread. The lifted family of circles contracts to the node, even if the local smoothing equation is \(xy=u^e\), \(e\ge1\). The theorem of \cite{Sh} in \S{}8.1 applies.
+\end{proof}
+
+The lift is a path to the boundary, with no demand that a loop in the parameter space lift to a closed loop. In particular no transitivity assertion about a finite-index subgroup of the parameter monodromy is needed.
+
+\section{Embedded curves}
+
+We finish the proof of Theorem A. In both remaining cases we will have a spin structure on each smooth compact curve for which every admissible loop can be pinched in the parameter family.
+
+\subsection{Complete intersections}
+
+Use independent projective parameters for equations of degrees \(e_1,\ldots,e_{N-1}\) in \(\mathbb P^N\). Order any linear equations first. Eliminating them lowers \(N\) and the sum of the degrees by the same amount, preserving the curve and \(s\) in (18). On the open where they are independent, a choice of coordinates in their common linear space identifies the remaining equations with unrestricted forms there, since the restriction maps are surjective. We may work on the open where the first \(N-2\) equations cut out a smooth surface \(Z\) and the last cuts out a smooth curve \(X\) on \(Z\). For \(N=2\) use \(Z=\mathbb P^2\). Put
+\[
+          s=\sum_{i=1}^{N-1}e_i-N-1,\qquad
+          2g-2=s\prod_{i=1}^{N-1}e_i. \tag{18}
+\]
+By adjunction \(K_X=\mathcal O_X(s)\), so \(s>0\) by (2). The distinguished root is \(\mathcal O_X(1)\) \cite[{Lemma 2.1}]{BS}. By \cite[{Corollary C, in the setting of Theorem B or of Theorem A in the plane}]{BS}, every nonseparating simple closed curve of winding zero for this root occurs as a vanishing cycle. Since \cite{BS} omits the proof of Corollary C (citing \cite[{Lemma 11.5}]{Sa}), we record the short derivation of the direction used here for \(g\ge 8r^2\ge 8\): (i) by \cite[{Theorem B}]{BS} (for \(N\ge3\)) or \cite[{Theorem A}]{BS} (for \(N=2\)), the monodromy group \(\Gamma\) equals \(\operatorname{Mod}[\phi]\), which contains \(T_a\) for every admissible curve \(a\) by \cite[{Lemma 3.15}]{Sa}; (ii) the fundamental group of the smooth locus is generated by meridians of the discriminant mapping to twists about vanishing cycles (\cite[{\S{}6.1}]{BS}), and since \(\operatorname{Mod}[\phi]\) has finite-index image in the symplectic group while separating twists lie in the Torelli group, at least one nonseparating vanishing cycle \(c\) exists, necessarily admissible because \(T_c\in\operatorname{Mod}[\phi]\); (iii) for any admissible \(a\) with \(i(a,c)=1\), the braid relation gives \(a=(T_c T_a)(c)\) with \(T_c T_a\in\Gamma\), so \(a\) is also a vanishing cycle; (iv) the graph \(\mathcal C_\phi^1(\Sigma_g)\) of admissible curves with intersection one is connected for \(g\ge 5\) (\cite[{Lemma 7.5}]{Sa}), so every admissible curve is a vanishing cycle. It suffices to vary the final equation on the fixed surface. In the plane this conclusion also follows from \cite[{Theorem A}]{Sa}. All theorem labels for \cite{BS} refer to the author version dated 10 November 2026.
+
+Here are details relating the parameters to \S{}8. On \(Z\) the sections of \(\mathcal O_Z(e_{N-1})\) come from ambient forms. Indeed the Koszul resolution of the ideal of \(Z\), twisted by \(e_{N-1}\), gives vanishing of its first cohomology by the vanishing of intermediate cohomology of line bundles on \(\mathbb P^N\). In the resolution the possible contributions are in degrees \(1\) through \(N-2\). Thus the system on the fixed surface is available in the equation space. Paths of sections up to scale lift there away from the projectivized kernel. Locally this projection is an affine space bundle by a linear splitting, and one may start at the specified defining equation. The nodal endpoint also lifts, by using a local splitting near it.
+
+\subsection{Toric surfaces}
+
+Let \(L\) give the ample system on the smooth projective toric surface \(Z\). Let \(s\) be the maximal order of a root of \(K_Z\otimes L\) in \(\operatorname{Pic}(Z)\). Such orders include one and divide \(2g-2>0\) by restriction. A maximal root gives the spin structure on \(X\) by adjunction. By \cite[{Theorem A, Definition 3.16 and Proposition 10.2}]{Sa} every admissible simple loop is a vanishing cycle. The general member is nonhyperelliptic by hypothesis and \(g\ge8\) supplies the genus hypothesis even for \(s=1\). The vanishing-cycle conclusion includes even \(s\). We make no assertion that the monodromy group in this case must equal the entire spin stabilizer.
+
+\subsection{Application of the nodal criterion}
+
+In each case the degeneration used for the vanishing cycle has a single ordinary node \cite[{\S{}6.1}]{BS} \cite[{Question 1.2 and the preceding definition}]{Sa}. We can use a smooth local boundary of such fibers in the full parameter space. Indeed the divisor smoothing the node is given locally by the critical value of a local defining function on the smooth surface, using the implicit function theorem on its two first derivatives. The Hessian is nonsingular. Varying the section by one nonzero at the node changes the critical value to first order, as the systems are base point free. In the toric case one can take on each maximal cone the section from the corresponding vertex of the ample polytope, nonvanishing on its affine chart. The critical value is thus a transverse coordinate. The local nodal form follows from the Morse lemma with parameters, and by properness no other singularity occurs nearby. Restricting to the smooth and one-node loci gives the algebraic parameter spaces of \S{}8. They are defined over a number field even when a particular analytic path and the initially fixed smooth surface in \S{}9.1 are transcendental. In \S{}9.1 we retain \textbf{all} equation parameters in these spaces.
+
+On removing the marks use the restriction of the compact spin class. A nonseparating simple loop on the punctured curve remains nonseparating after filling the punctures and has the same winding. Each such loop of winding zero contracts by the preceding results and \S{}8.2. The spread of the connection dominates the marked parameter space by genericity, so Lemma 8.1 supplies finite order for each test loop. Apply Corollary 6.1 at the complex points over the generic point of the spread and then Proposition 7.1. This proves cases 2 and 3 and completes the proof. \qed
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+\section*{References}
+
+{\footnotesize Theorem numbers for works represented by author versions refer to those versions. The two items under context are used only to state the earlier problem and result.\par}
+
+\renewcommand{\bibgroupname}{Proof sources}
+\begin{thebibliography}{PSW}
+
+\bibitem[BS]{BS} I. Banerjee and N. Salter, \emph{Monodromy and vanishing cycles for complete intersection curves}, Advances in Mathematics \textbf{509}, 111429. DOI 10.1016/j.aim.2026.111429. Online 2026, issue dated 2027. Author version 2408.06479v4, 10 November 2026.
+
+\bibitem[Bo]{Bo} J.-B. Bost, \emph{Algebraic leaves of algebraic foliations over number fields}, Publications Math\'ematiques de l\textquotesingle IH\'ES \textbf{93} (2001), 161--221.
+
+\bibitem[K]{K} N. M. Katz, \emph{Nilpotent connections and the monodromy theorem} (applications of a result of Turrittin), Publications Math\'ematiques de l\textquotesingle IH\'ES \textbf{39} (1970), 175--232.
+
+\bibitem[LL]{LL} A. Landesman and D. Litt, \emph{Canonical representations of surface groups}, Annals of Mathematics \textbf{199} (2024), 823--897. Author version 2205.15352v4.
+
+\bibitem[Sa]{Sa} N. Salter, \emph{Monodromy and vanishing cycles in toric surfaces}, Inventiones Mathematicae \textbf{216} (2019), 153--213. Author version 1710.08042v2.
+
+\bibitem[Sh]{Sh} A. N. Shankar, \emph{The p-curvature conjecture and monodromy around simple closed loops}, Duke Mathematical Journal \textbf{167} (2018), 1951--1980. Author version 1610.05674v1, with ``about'' in the title.
+
+\end{thebibliography}
+
+\renewcommand{\bibgroupname}{Context}
+\begin{thebibliography}{PSW}
+
+\bibitem[L]{L} D. Litt, \emph{Anabelian methods in algebraic and arithmetic geometry}, research statement, Goal 3.3.4.
+
+\bibitem[PSW]{PSW} A. Patel, A. N. Shankar and J. P. Whang, \emph{The rank two p-curvature conjecture on generic curves}, Advances in Mathematics \textbf{386} (2021), 107800. Author version 1811.04538v3.
+
+\end{thebibliography}
+
+\end{document}

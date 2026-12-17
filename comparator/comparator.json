@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "GrothendieckKatz",
+  "definition_names": [],
+  "theorem_names": [
+    "GrothendieckKatz.formula_3_dim",
+    "GrothendieckKatz.lemma_2_1",
+    "GrothendieckKatz.lemma_2_2",
+    "GrothendieckKatz.lemma_3_1",
+    "GrothendieckKatz.prop_4_2_genus_count",
+    "GrothendieckKatz.formula_12",
+    "GrothendieckKatz.lemma_5_1_shears",
+    "GrothendieckKatz.formula_13",
+    "GrothendieckKatz.formula_14",
+    "GrothendieckKatz.sec6_finite_sublist",
+    "GrothendieckKatz.sec6_finite_test_list",
+    "GrothendieckKatz.sec6_equal_characters",
+    "GrothendieckKatz.sec6_finite_orbit",
+    "GrothendieckKatz.sec6_LL_range",
+    "GrothendieckKatz.cor_6_1_finite_traces",
+    "GrothendieckKatz.cor_6_1_torsion_traces",
+    "GrothendieckKatz.prop_7_1_trace_constant",
+    "GrothendieckKatz.prop_7_1_solvable",
+    "GrothendieckKatz.prop_7_1_finite_image",
+    "GrothendieckKatz.sec7_2_unipotent",
+    "GrothendieckKatz.sec1_plane_curve_bound",
+    "GrothendieckKatz.sec9_1_s_pos"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
