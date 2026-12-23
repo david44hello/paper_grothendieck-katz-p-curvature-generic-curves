@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 11:35:20 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 36426c31662930fe2d080f34c59cc204024a01cdbd286e99faa5349cd9c75a58
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 11:35:18 UTC (signed by DigiCert, serial 0x2CE92B4BA11E2A85DB2932FAAD7F26F6; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 11:35 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981310 at 2026-12-23 13:40:58 UTC (block hash 00000000000000000001fe1082397c799ddb6e8ba04a8bb286c18b8d3b74e639; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 36426c31662930fe2d080f34c59cc204024a01cdbd286e99faa5349cd9c75a58) at 2026-12-23 11:35:18 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): grothendieck_katz_p_curvature_generic_curves_v2_frozen.pdf.tsr certifies grothendieck_katz_p_curvature_generic_curves_v2_frozen.pdf (SHA-256 5215b820bed70ce0de6c01e069c730d7e2e1c6a3e3961eebeca2379db51dfd41) at 2026-12-23 11:35:18 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 36426c31662930fe2d080f34c59cc204024a01cdbd286e99faa5349cd9c75a58) — Pending Bitcoin confirmation — submitted 2026-12-23 11:35 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): grothendieck_katz_p_curvature_generic_curves_v2_frozen.pdf.ots certifies grothendieck_katz_p_curvature_generic_curves_v2_frozen.pdf (SHA-256 5215b820bed70ce0de6c01e069c730d7e2e1c6a3e3961eebeca2379db51dfd41) — Pending Bitcoin confirmation — submitted 2026-12-23 11:35 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 36426c31662930fe2d080f34c59cc204024a01cdbd286e99faa5349cd9c75a58) — Confirmed in Bitcoin block #981310 at 2026-12-23 13:40:58 UTC (block 00000000000000000001fe1082397c799ddb6e8ba04a8bb286c18b8d3b74e639).
+- OpenTimestamps (.ots): grothendieck_katz_p_curvature_generic_curves_v2_frozen.pdf.ots certifies grothendieck_katz_p_curvature_generic_curves_v2_frozen.pdf (SHA-256 5215b820bed70ce0de6c01e069c730d7e2e1c6a3e3961eebeca2379db51dfd41) — Confirmed in Bitcoin block #981310 at 2026-12-23 13:40:58 UTC (block 00000000000000000001fe1082397c799ddb6e8ba04a8bb286c18b8d3b74e639).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
