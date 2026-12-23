@@ -31,13 +31,15 @@
 \subjclass[2020]{Primary 14H10, 14D05; Secondary 12H25, 57K20}
 \keywords{Grothendieck--Katz conjecture, $p$-curvature, algebraic connections, monodromy, generic curves, surface group representations, character varieties, spin structures, vanishing cycles}
 
+\usepackage{xurl}
+\dimen\footins=9.2in
 \begin{document}
 
 \maketitle
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize \href{https://doi.org/10.5281/zenodo.25320582}{December 17, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/ULGKH.JAVDG}{mathpreprints.org/ULGKH.JAVDG}
 \end{center}
 \vspace{0.5\baselineskip}
 
@@ -46,9 +48,17 @@ We prove the Grothendieck--Katz \(p\)-curvature conjecture in every rank \(r\) o
 
 The same conclusion holds in this range for generic smooth complete intersection curves of every multidegree and generic members of nonhyperelliptic ample linear systems on smooth projective toric surfaces. These families need not dominate the moduli space of curves.
 
-We prove that a semisimple complex representation of a surface group in this range has finite image if its traces on nonseparating simple loops form a finite set. Even the loops of winding number zero for any fixed finite spin structure suffice. The key is to recover the entire character from these traces by replacing crossings with disjoint arcs in auxiliary handles. This connects Shankar's theorem on vanishing cycles with the finite-orbit theorem of Landesman and Litt. Key algebraic and analytic steps of the proofs are verified in Lean.\footnotemark
+We prove that a semisimple complex representation of a surface group in this range has finite image if its traces on nonseparating simple loops form a finite set. Even the loops of winding number zero for any fixed finite spin structure suffice. The key is to recover the entire character from these traces by replacing crossings with disjoint arcs in auxiliary handles. This connects Shankar's theorem on vanishing cycles with the finite-orbit theorem of Landesman and Litt.\footnotemark[2]
 \end{abstract}
-\footnotetext{Lean's library does not yet contain algebraic connections and their $p$-curvature, moduli of curves, or simple closed curves, mapping class groups and spin structures on surfaces, so Theorems A and B themselves are not formalized. Steps of their proofs in Sections 1--7 and 9 are verified in Lean 4: the short-word bound of Lemma 2.1 and the linear identities in Lemmas 2.2 and 3.1, the genus counts and winding identities of Sections 4 and 5, a finite list of trace tests valid for every pair of representations, the conjugacy of semisimple representations with equal characters, the finite orbit and the finiteness of torsion traces in Section 6, the constancy of traces, the solvable image and the passage to finite image in Proposition 7.1, and the numerical conditions of Sections 1 and 9. The winding identities assume the boundary formula of \cite{Sa} and the reversal rule, the sign of $s$ in (18) assumes the adjunction formula of \cite{BS}, the plane-curve condition assumes the genus formula, and the passage to finite image assumes finite image on a dense set of parameters, which the paper obtains from \cite{Bo} and \cite{K}. Checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_grothendieck-katz-p-curvature-generic-curves/tree/v1/lean}}
+{\renewcommand{\footnotesize}{\fontsize{6.0}{6.9}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_grothendieck-katz-p-curvature-generic-curves/tree/main/timestamps}{timestamp proofs} on GitHub):
+\leftmargini=2\labelsep\begin{itemize}\raggedright
+\item \textbf{2026-12-17, 08:40 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25320582}{doi:10.5281/zenodo.25320582} (latest \href{https://doi.org/10.5281/zenodo.25320581}{25320581}) $\cdot$ \href{https://github.com/david44hello/paper_grothendieck-katz-p-curvature-generic-curves/tree/v1}{GitHub v1} $\cdot$ \href{https://hexagonmath.org/2612.03669}{Hexagon 2612.03669}
+\item \textbf{2026-12-23, 11:30 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25563048}{doi:10.5281/zenodo.25563048} $\cdot$ \href{https://github.com/david44hello/paper_grothendieck-katz-p-curvature-generic-curves/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_grothendieck-katz-p-curvature-generic-curves/tree/v1/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 17 of 22 checked statements are proved unconditionally (the trace-difference dimension identity in display~3, the short-word bound of~Lemma~2.1, linear identities in~Lemmas~2.2 and~3.1, genus counts in~Propositions~4.2 and~5.3, the Euclidean shear step in~Lemma~5.1, finite trace test lists, semisimple conjugacy, finite-orbit, rank-range, and torsion-trace steps in~Section~6 and~Corollary~6.1, and constant-trace, solvable-image, and finite-order unipotent steps in~Section~7), and 5 (the plane-curve genus bound in~Section~1, winding identities in display~12 and~Lemma~5.2, passage to finite image in~Proposition~7.1, and positivity of~s in display~18 of~Section~9.1) are proved from the plane-curve genus formula, the boundary winding formula cited from~\cite{Sa} and reversal rule, finite image on a dense parameter set obtained from~\cite{Bo} and~\cite{K}, and the adjunction formula cited from~\cite{BS}, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems~A and~B, algebraic connections and p-curvature, moduli of curves, mapping class groups, spin structures, surface topology, and the unformalized geometric arguments of~Sections~1--9 are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \newpage
 \setcounter{tocdepth}{1}
@@ -494,7 +504,7 @@ In each case the degeneration used for the vanishing cycle has a single ordinary
 On removing the marks use the restriction of the compact spin class. A nonseparating simple loop on the punctured curve remains nonseparating after filling the punctures and has the same winding. Each such loop of winding zero contracts by the preceding results and \S{}8.2. The spread of the connection dominates the marked parameter space by genericity, so Lemma 8.1 supplies finite order for each test loop. Apply Corollary 6.1 at the complex points over the generic point of the spread and then Proposition 7.1. This proves cases 2 and 3 and completes the proof. \qed
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \section*{References}
 

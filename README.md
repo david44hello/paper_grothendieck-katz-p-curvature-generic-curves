@@ -1,10 +1,11 @@
 # Grothendieck–Katz Conjecture Proved in Every Rank for Generic Curves of Large Genus
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)  
-**Zenodo Concept DOI:** [10.5281/zenodo.25320581](https://doi.org/10.5281/zenodo.25320581)
-
-This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Grothendieck–Katz Conjecture Proved in Every Rank for Generic Curves of Large Genus*.
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/ULGKH.JAVDG  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25563048  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25320581  
+**Hexagon:** https://hexagonmath.org/2612.03669  
 
 ## Summary
 
@@ -12,28 +13,14 @@ We prove the Grothendieck–Katz `p`-curvature conjecture in every rank `r` on t
 
 ## Repository Contents
 
-| Path | Description |
-| --- | --- |
-| `paper/grothendieck_katz_p_curvature_generic_curves_v1.pdf` | Frozen `v1` manuscript PDF (16 pages) |
-| `paper/grothendieck_katz_p_curvature_generic_curves.tex` | Public LaTeX source for `v1` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`GrothendieckKatz`, `17` unconditional `PROVED` + `5` conditional `PROVED GIVEN` = `22` mapped declarations across `18` `.lean` files, `0` custom axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+- `paper/grothendieck_katz_p_curvature_generic_curves_v2.pdf` — Frozen `v2` manuscript PDF (16 pages).
+- `paper/grothendieck_katz_p_curvature_generic_curves_v2.tex` — Standalone public LaTeX source for `v2`.
+- `lean/`, `comparator/` — Pure-Mathlib Lean 4 companion and `lake comparator` challenge harness (pinned at tag [`v1`](https://github.com/david44hello/paper_grothendieck-katz-p-curvature-generic-curves/tree/v1/lean), Apache License 2.0).
+- Earlier release: tag [`v1`](https://github.com/david44hello/paper_grothendieck-katz-p-curvature-generic-curves/tree/v1).
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Scope (`17` unconditional `PROVED` + `5` conditional `PROVED GIVEN` = `22` mapped declarations, `0` custom axioms; Theorems A and B kept in paper):** Key algebraic and analytic steps of the proofs in Sections 1–7 and 9 are verified in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`) and checked with `lake comparator` using `nanoda 0.4.32`, including Lemma 2.1 short-word bound, Lemmas 2.2 and 3.1 linear identities, Sections 4–5 genus counts and winding identities (assuming `[Sa]` boundary formula and reversal), Section 6 finite trace test list, conjugacy of semisimple representations, finite orbit and torsion-trace finiteness, Proposition 7.1 constant traces, solvable image, and passage to finite image (assuming dense-parameter finiteness from `[Bo]`/`[K]`), and the numerical conditions of Sections 1 and 9 (assuming genus formula / `[BS]` adjunction). See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
-
-## How to Verify
-
-From the repository root:
-
-```bash
-sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS
-(cd lean && bash scripts/check.sh)
-```
-
-For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
+Lean 4 source: https://github.com/david44hello/paper_grothendieck-katz-p-curvature-generic-curves/tree/v1/lean (checked with `lake comparator` using `nanoda` 0.4.32). 17 of 22 checked statements are proved unconditionally (the trace-difference dimension identity in display 3, the short-word bound of Lemma 2.1, linear identities in Lemmas 2.2 and 3.1, genus counts in Propositions 4.2 and 5.3, the Euclidean shear step in Lemma 5.1, finite trace test lists, semisimple conjugacy, finite-orbit, rank-range, and torsion-trace steps in Section 6 and Corollary 6.1, and constant-trace, solvable-image, and finite-order unipotent steps in Section 7), and 5 (the plane-curve genus bound in Section 1, winding identities in display 12 and Lemma 5.2, passage to finite image in Proposition 7.1, and positivity of s in display 18 of Section 9.1) are proved from the plane-curve genus formula, the boundary winding formula cited from Salter, 2019 and reversal rule, finite image on a dense parameter set obtained from Bost, 2001, and Katz, 1970, and the adjunction formula cited from Banerjee and Salter, 2026, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems A and B, algebraic connections and p-curvature, moduli of curves, mapping class groups, spin structures, surface topology, and the unformalized geometric arguments of Sections 1–9 are not formalized as stated.
 
 ## License
 
